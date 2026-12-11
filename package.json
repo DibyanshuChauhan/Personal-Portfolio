@@ -1,0 +1,17 @@
+{
+  "name": "dibyanshu-chauhan-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Digital Architect — Full-Stack Developer Portfolio for Dibyanshu Chauhan (MERN Stack)",
+  "scripts": {
+    "dev": "concurrently -n CLIENT,SERVER -c green,cyan \"npm --prefix client run dev\" \"npm --prefix server run dev\"",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "install:all": "npm --prefix server install && npm --prefix client install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

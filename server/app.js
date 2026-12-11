@@ -1,0 +1,99 @@
+import express from 'express';
+import helmet from 'helmet';
+import cors from 'cors';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { env } from './config/env.js';
+import { apiRateLimiter } from './middleware/rateLimiter.js';
+import { errorHandler, notFoundApiHandler } from './middleware/errorHandler.js';
+import healthRoutes from './routes/healthRoutes.js';
+import contactRoutes from './routes/contactRoutes.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+export function createApp() {
+  const app = express();
+
+  app.set('trust proxy', 1);
+  app.disable('x-powered-by');
+
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: {
+          defaultSrc: ["'self'"],
+          scriptSrc: ["'self'", "'unsafe-inline'"],
+          styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+          fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
+          imgSrc: ["'self'", 'data:', 'blob:'],
+          connectSrc: ["'self'", ...env.allowedOrigins],
+          objectSrc: ["'none'"],
+          frameAncestors: ["'none'"],
+        },
+      },
+      crossOriginEmbedderPolicy: false,
+    })
+  );
+
+  app.use(
+    cors({
+      origin(origin, callback) {
+        // Allow non-browser clients (curl, server health checks) and same-origin requests
+        if (!origin) return callback(null, true);
+        if (env.allowedOrigins.includes(origin)) {
+          return callback(null, true);
+        }
+        return callback(new Error('Origin not allowed by CORS'));
+      },
+      methods: ['GET', 'POST', 'OPTIONS'],
+      allowedHeaders: ['Content-Type', 'Accept'],
+      maxAge: 600,
+    })
+  );
+
+  app.use(express.json({ limit: '32kb' }));
+  app.use(express.urlencoded({ extended: false, limit: '32kb' }));
+
+  app.use('/api', apiRateLimiter);
+  app.use('/api/health', healthRoutes);
+  app.use('/api/contact', contactRoutes);
+
+  // Serve resume PDF directly if requested from backend
+  const rootResumePath = path.resolve(__dirname, '../RESUME.pdf');
+  app.get('/api/resume', (req, res, next) => {
+    if (!fs.existsSync(rootResumePath)) {
+      return res.status(404).json({ success: false, message: 'Resume file not found.' });
+    }
+    return res.download(rootResumePath, 'Dibyanshu_Chauhan_Resume.pdf', (err) => {
+      if (err && !res.headersSent) next(err);
+    });
+  });
+
+  app.use('/api', notFoundApiHandler);
+
+  // Serve built React frontend in production
+  const clientDistPath = path.resolve(__dirname, '../client/dist');
+  if (env.isProduction && fs.existsSync(clientDistPath)) {
+    app.use(
+      express.static(clientDistPath, {
+        maxAge: '7d',
+        setHeaders(res, filePath) {
+          if (filePath.endsWith('.html')) {
+            res.setHeader('Cache-Control', 'no-cache');
+          }
+        },
+      })
+    );
+
+    // SPA fallback for React Router (including custom 404 page)
+    app.use((req, res, next) => {
+      if (req.method !== 'GET') return next();
+      return res.sendFile(path.join(clientDistPath, 'index.html'));
+    });
+  }
+
+  app.use(errorHandler);
+  return app;
+}

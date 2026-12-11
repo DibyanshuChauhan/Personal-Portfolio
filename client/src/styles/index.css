@@ -1,0 +1,403 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  /* Dark Palette — "The Digital Architect" */
+  --bg-primary-dark: #101110;
+  --bg-secondary-dark: #191B19;
+  --bg-elevated-dark: #202320;
+  --text-primary-dark: #F1F0E8;
+  --text-secondary-dark: #9B9E97;
+  --accent-dark: #C5F36A;
+  --accent-ink-dark: #101110;
+  --border-subtle-dark: #30332E;
+  --border-control-dark: #63685E;
+  --danger-dark: #FF7B72;
+  --danger-bg-dark: rgba(255, 123, 114, 0.12);
+  --success-dark: #C5F36A;
+
+  /* Light Palette — Swiss Architectural Paper */
+  --bg-primary-light: #F4F3EE;
+  --bg-secondary-light: #E9E7DF;
+  --bg-elevated-light: #FFFFFF;
+  --text-primary-light: #101110;
+  --text-secondary-light: #4C4F48;
+  --accent-light: #3D5A08;
+  --accent-fill-light: #C5F36A;
+  --accent-ink-light: #101110;
+  --border-subtle-light: #D5D3C8;
+  --border-control-light: #6E7268;
+  --danger-light: #B42318;
+  --danger-bg-light: rgba(180, 35, 24, 0.08);
+  --success-light: #2E6B1E;
+
+  /* Resolved semantic tokens (light default fallback for browsers without light-dark) */
+  --bg-primary: var(--bg-primary-light);
+  --bg-secondary: var(--bg-secondary-light);
+  --bg-elevated: var(--bg-elevated-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --accent: var(--accent-light);
+  --accent-fill: var(--accent-fill-light);
+  --accent-ink: var(--accent-ink-light);
+  --border-subtle: var(--border-subtle-light);
+  --border-control: var(--border-control-light);
+  --danger: var(--danger-light);
+  --danger-bg: var(--danger-bg-light);
+  --success: var(--success-light);
+
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --scrollbar-track: var(--bg-secondary);
+  --scrollbar-thumb: var(--border-control);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  accent-color: var(--accent-fill);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: var(--bg-primary-dark);
+    --bg-secondary: var(--bg-secondary-dark);
+    --bg-elevated: var(--bg-elevated-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --accent: var(--accent-dark);
+    --accent-fill: var(--accent-dark);
+    --accent-ink: var(--accent-ink-dark);
+    --border-subtle: var(--border-subtle-dark);
+    --border-control: var(--border-control-dark);
+    --danger: var(--danger-dark);
+    --danger-bg: var(--danger-bg-dark);
+    --success: var(--success-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-primary: light-dark(var(--bg-primary-light), var(--bg-primary-dark));
+    --bg-secondary: light-dark(var(--bg-secondary-light), var(--bg-secondary-dark));
+    --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-fill: light-dark(var(--accent-fill-light), var(--accent-dark));
+    --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --border-control: light-dark(var(--border-control-light), var(--border-control-dark));
+    --danger: light-dark(var(--danger-light), var(--danger-dark));
+    --danger-bg: light-dark(var(--danger-bg-light), var(--danger-bg-dark));
+    --success: light-dark(var(--success-light), var(--success-dark));
+  }
+}
+
+/* Reflect meta[name="color-scheme"] back to CSS color-scheme */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+/* Fallback for browsers lacking :has(> head > ...) */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-primary: var(--bg-primary-dark);
+  --bg-secondary: var(--bg-secondary-dark);
+  --bg-elevated: var(--bg-elevated-dark);
+  --text-primary: var(--text-primary-dark);
+  --text-secondary: var(--text-secondary-dark);
+  --accent: var(--accent-dark);
+  --accent-fill: var(--accent-dark);
+  --accent-ink: var(--accent-ink-dark);
+  --border-subtle: var(--border-subtle-dark);
+  --border-control: var(--border-control-dark);
+  --danger: var(--danger-dark);
+  --danger-bg: var(--danger-bg-dark);
+  --success: var(--success-dark);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-primary: var(--bg-primary-light);
+  --bg-secondary: var(--bg-secondary-light);
+  --bg-elevated: var(--bg-elevated-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --accent: var(--accent-light);
+  --accent-fill: var(--accent-fill-light);
+  --accent-ink: var(--accent-ink-light);
+  --border-subtle: var(--border-subtle-light);
+  --border-control: var(--border-control-light);
+  --danger: var(--danger-light);
+  --danger-bg: var(--danger-bg-light);
+  --success: var(--success-light);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background-color: var(--accent-fill);
+  color: var(--accent-ink);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Architectural Grid Pattern */
+.arch-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+/* Visually hidden utility (accessible to screen readers, becomes visible on focus) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Skip link styling */
+.skip-link:focus-visible {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--accent-fill);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 2px solid var(--text-primary);
+  text-decoration: none;
+}
+
+/* Focus indicators */
+:where(a:any-link, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Scrollspy navigation group */
+.primary-nav-list {
+  scroll-target-group: auto;
+}
+
+.primary-nav-link:is(:target-current, .target-current) {
+  color: var(--accent);
+}
+
+.primary-nav-link:is(:target-current, .target-current)::after {
+  transform: scaleX(1);
+}
+
+/* Form validation after interaction */
+.architect-input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-control);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.architect-input:hover {
+  border-color: var(--text-secondary);
+}
+
+.architect-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--danger);
+  background-color: var(--danger-bg);
+}
+
+.architect-input:is(:user-valid, .user-valid-fallback) {
+  border-color: var(--success);
+}
+
+.architect-file-input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  background-color: var(--bg-primary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-control);
+}
+
+.architect-file-input::file-selector-button {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 0;
+  border-inline-end: 1px solid var(--border-control);
+  padding: 0.75rem 1rem;
+  margin-inline-end: 0.875rem;
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.architect-file-input::file-selector-button:hover {
+  color: var(--accent);
+}
+
+.field-error-msg {
+  display: none;
+  color: var(--danger);
+}
+
+.architect-input:is(:user-invalid, .user-invalid-fallback) + .field-error-msg,
+.field-error-msg.is-visible {
+  display: flex;
+}
+
+/* Theme toggle icon visibility driven by color-scheme */
+.theme-icon-dark,
+.theme-icon-light {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-light {
+    display: inline-flex;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"])) .theme-icon-dark {
+    display: inline-flex;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-light {
+  display: inline-flex;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-icon-dark {
+  display: inline-flex;
+}
+
+/* Native mobile drawer dialog */
+.mobile-drawer {
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.mobile-drawer::backdrop {
+  background-color: rgba(10, 11, 10, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+/* Reduced motion opt-in animations & natural micro-interactions */
+.architect-btn {
+  transition: transform 160ms ease-out, border-color 180ms ease, background-color 180ms ease, color 180ms ease, opacity 180ms ease;
+}
+
+.architect-btn:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .architect-btn:active {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pulse-dot {
+    animation: architectPulse 2.4s ease-in-out infinite;
+  }
+
+  .reveal-block {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-block.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes architectPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+/* Windows Forced Colors Mode support */
+@media (forced-colors: active) {
+  .architect-border {
+    border: 1px solid CanvasText;
+  }
+  .primary-nav-link:is(:target-current, .target-current) {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+}

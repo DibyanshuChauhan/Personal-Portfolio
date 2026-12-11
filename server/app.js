@@ -61,23 +61,25 @@ export function createApp() {
   app.use('/api/contact', contactRoutes);
 
   // Serve resume PDF directly if requested from backend
+  const publicResumePath = path.resolve(__dirname, 'public/Dibyanshu_Chauhan_Resume.pdf');
   const rootResumePath = path.resolve(__dirname, '../RESUME.pdf');
   app.get('/api/resume', (req, res, next) => {
-    if (!fs.existsSync(rootResumePath)) {
+    const resumeFile = fs.existsSync(publicResumePath) ? publicResumePath : rootResumePath;
+    if (!fs.existsSync(resumeFile)) {
       return res.status(404).json({ success: false, message: 'Resume file not found.' });
     }
-    return res.download(rootResumePath, 'Dibyanshu_Chauhan_Resume.pdf', (err) => {
+    return res.download(resumeFile, 'Dibyanshu_Chauhan_Resume.pdf', (err) => {
       if (err && !res.headersSent) next(err);
     });
   });
 
   app.use('/api', notFoundApiHandler);
 
-  // Serve built React frontend in production
-  const clientDistPath = path.resolve(__dirname, '../client/dist');
-  if (env.isProduction && fs.existsSync(clientDistPath)) {
+  // Serve built React frontend from server/public
+  const publicDirPath = path.resolve(__dirname, 'public');
+  if (fs.existsSync(publicDirPath)) {
     app.use(
-      express.static(clientDistPath, {
+      express.static(publicDirPath, {
         maxAge: '7d',
         setHeaders(res, filePath) {
           if (filePath.endsWith('.html')) {
@@ -90,7 +92,7 @@ export function createApp() {
     // SPA fallback for React Router (including custom 404 page)
     app.use((req, res, next) => {
       if (req.method !== 'GET') return next();
-      return res.sendFile(path.join(clientDistPath, 'index.html'));
+      return res.sendFile(path.join(publicDirPath, 'index.html'));
     });
   }
 

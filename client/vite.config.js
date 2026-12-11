@@ -14,6 +14,8 @@ export default defineConfig({
     },
   },
   build: {
+    outDir: '../server/public',
+    emptyOutDir: true,
     target: 'es2022',
     sourcemap: false,
     rollupOptions: {

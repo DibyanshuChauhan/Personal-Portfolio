@@ -699,3 +699,78 @@ body {
     text-underline-offset: 6px;
   }
 }
+
+/* Small-screen layout refinements */
+img,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+/* Grid/flex children should be allowed to shrink around long content. */
+main > *,
+section[id] > *,
+section[id] .grid > *,
+section[id] .flex > * {
+  min-width: 0;
+}
+
+@media (max-width: 40rem) {
+  .portrait-stage {
+    min-height: clamp(25rem, 105vw, 31rem);
+  }
+
+  .portrait-card {
+    width: min(78vw, 22rem);
+  }
+
+  .portrait-float-tag {
+    max-width: 72%;
+    gap: 0.4rem;
+    padding: 0.5rem 0.6rem;
+  }
+
+  .portrait-float-tag-top {
+    right: 0;
+  }
+
+  .portrait-status {
+    font-size: 0.56rem;
+    letter-spacing: 0.08em;
+  }
+
+  .portrait-caption {
+    padding: 0.65rem;
+  }
+
+  .portrait-caption .font-display {
+    font-size: clamp(1rem, 5vw, 1.25rem);
+  }
+
+  .project-gallery-frame > div:last-child {
+    gap: 0.75rem;
+    padding-inline: 0.75rem;
+  }
+
+  .mobile-drawer > div > div {
+    padding: max(1.25rem, env(safe-area-inset-top)) 1.25rem
+      max(1.25rem, env(safe-area-inset-bottom));
+  }
+
+  .portfolio-chat-panel {
+    width: min(24rem, calc(100vw - 1.5rem));
+  }
+}
+
+@media (max-width: 22.5rem) {
+  .portrait-card {
+    width: 74vw;
+  }
+
+  .portrait-status {
+    left: 0.55rem;
+    right: 0.55rem;
+    padding-inline: 0.5rem;
+    letter-spacing: 0.04em;
+  }
+}

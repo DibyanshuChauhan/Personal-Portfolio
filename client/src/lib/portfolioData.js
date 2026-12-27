@@ -68,6 +68,10 @@ export const SKILL_CATEGORIES = [
       'Chart.js',
       'Framer Motion',
       'Vite',
+      'Socket.IO Client',
+      'Leaflet.js',
+      'Locomotive Scroll',
+      'Shery.js',
     ],
   },
   {
@@ -83,12 +87,15 @@ export const SKILL_CATEGORIES = [
       'Zod',
       'Gmail API',
       'OAuth 2.0',
+      'Nodemailer',
+      'Socket.IO',
+      'EJS',
     ],
   },
   {
     code: '04 // DATA',
     category: 'Databases',
-    items: ['MongoDB', 'Mongoose', 'MySQL'],
+    items: ['MongoDB', 'Mongoose', 'MySQL', 'PostgreSQL'],
   },
   {
     code: '05 // LLM',
@@ -106,7 +113,16 @@ export const SKILL_CATEGORIES = [
   {
     code: '06 // OPS',
     category: 'Tools & Platforms',
-    items: ['Git', 'GitHub', 'Postman', 'VS Code', 'Render', 'Agile/Scrum Basics'],
+    items: [
+      'Git',
+      'GitHub',
+      'Postman',
+      'VS Code',
+      'Render',
+      'pgAdmin',
+      'TablePlus',
+      'Agile/Scrum Basics',
+    ],
   },
   {
     code: '07 // CS',

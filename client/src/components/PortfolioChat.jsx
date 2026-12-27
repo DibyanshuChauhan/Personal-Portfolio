@@ -61,8 +61,8 @@ function formatAssistantAnswer(answer) {
       blocks.push(
         <div key={`table-${index}`} className="my-2 max-w-full overflow-x-auto">
           <table className="min-w-full border-collapse text-left text-xs">
-            <thead><tr>{header.map((cell, cellIndex) => <th key={cellIndex} className="border border-[var(--border-control)] bg-[var(--bg-primary)] px-2.5 py-2">{renderInlineFormatting(cell, `head-${cellIndex}`)}</th>)}</tr></thead>
-            <tbody>{rows.map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, cellIndex) => <td key={cellIndex} className="border border-[var(--border-subtle)] px-2.5 py-2">{renderInlineFormatting(cell, `cell-${rowIndex}-${cellIndex}`)}</td>)}</tr>)}</tbody>
+            <thead><tr>{header.map((cell, cellIndex) => <th key={cellIndex} className="border border-(--border-control) bg-(--bg-primary) px-2.5 py-2">{renderInlineFormatting(cell, `head-${cellIndex}`)}</th>)}</tr></thead>
+            <tbody>{rows.map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, cellIndex) => <td key={cellIndex} className="border border-(--border-subtle) px-2.5 py-2">{renderInlineFormatting(cell, `cell-${rowIndex}-${cellIndex}`)}</td>)}</tr>)}</tbody>
           </table>
         </div>
       );
@@ -143,41 +143,41 @@ export function PortfolioChat() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-[80] sm:bottom-7 sm:right-7">
+    <div className="fixed bottom-5 right-5 z-80 sm:bottom-7 sm:right-7">
       {open && (
         <section
           aria-label="Ask Dibyanshu's portfolio assistant"
-          className="portfolio-chat-panel mb-3 flex h-[min(39rem,calc(100dvh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden border border-[var(--border-control)] bg-[var(--bg-elevated)] shadow-2xl"
+          className="portfolio-chat-panel mb-3 flex h-[min(39rem,calc(100dvh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden border border-(--border-control) bg-(--bg-elevated) shadow-2xl"
         >
-          <header className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3">
+          <header className="flex items-center justify-between border-b border-(--border-subtle) bg-(--bg-secondary) px-4 py-3">
             <div className="flex items-center gap-3">
-              <span className="grid size-10 place-items-center border border-[var(--border-control)] bg-[var(--bg-primary)] text-[var(--accent)]"><Bot size={19} /></span>
+              <span className="grid size-10 place-items-center border border-(--border-control) bg-(--bg-primary) text-(--accent)"><Bot size={19} /></span>
               <div>
                 <p className="font-display text-sm font-semibold">Portfolio assistant</p>
-                <p className="font-mono-tech text-[0.62rem] tracking-[0.12em] text-[var(--text-secondary)]">ASK ABOUT DIBYANSHU</p>
+                <p className="font-mono-tech text-[0.62rem] tracking-[0.12em] text-(--text-secondary)">ASK ABOUT DIBYANSHU</p>
               </div>
             </div>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close chat" className="grid size-9 place-items-center text-[var(--text-secondary)] hover:text-[var(--text-primary)]"><X size={18} /></button>
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close chat" className="grid size-9 place-items-center text-(--text-secondary) hover:text-(--text-primary)"><X size={18} /></button>
           </header>
 
           <div ref={scrollRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite">
             {messages.map((message, index) => (
               <div key={`${index}-${message.role}`} className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                <div className={`max-w-[88%] border px-3 py-2.5 text-sm leading-relaxed ${message.role === 'user' ? 'whitespace-pre-wrap border-[var(--accent-fill)] bg-[var(--accent-fill)] text-[var(--accent-ink)]' : 'border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-primary)]'}`}>
+                <div className={`max-w-[88%] border px-3 py-2.5 text-sm leading-relaxed ${message.role === 'user' ? 'whitespace-pre-wrap border-(--accent-fill) bg-(--accent-fill) text-(--accent-ink)' : 'border-(--border-subtle) bg-(--bg-secondary) text-(--text-primary)'}`}>
                   {message.role === 'assistant' ? formatAssistantAnswer(message.content) : message.content}
                 </div>
               </div>
             ))}
-            {busy && <p className="w-fit border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-2 text-sm text-[var(--text-secondary)]">Thinking…</p>}
+            {busy && <p className="w-fit border border-(--border-subtle) bg-(--bg-secondary) px-3 py-2 text-sm text-(--text-secondary)">Thinking…</p>}
             {error && (
-              <div role="alert" className="border border-[var(--danger)] bg-[var(--danger-bg)] px-3 py-2 text-xs text-[var(--danger)]">
+              <div role="alert" className="border border-(--danger) bg-(--danger-bg) px-3 py-2 text-xs text-(--danger)">
                 <p className="m-0">{error}</p>
                 {retryMessages && (
                   <button
                     type="button"
                     disabled={busy}
                     onClick={retryLastQuestion}
-                    className="mt-2 border border-[var(--danger)] px-2.5 py-1.5 font-mono-tech text-[0.65rem] tracking-wide uppercase transition hover:bg-[var(--danger)] hover:text-white disabled:opacity-50"
+                    className="mt-2 border border-(--danger) px-2.5 py-1.5 font-mono-tech text-[0.65rem] tracking-wide uppercase transition hover:bg-(--danger) hover:text-white disabled:opacity-50"
                   >
                     Retry question
                   </button>
@@ -188,11 +188,11 @@ export function PortfolioChat() {
 
           {messages.length === 1 && (
             <div className="flex flex-wrap gap-2 px-4 pb-3">
-              {suggestions.map((suggestion) => <button key={suggestion} type="button" onClick={() => sendMessage(suggestion)} disabled={busy} className="border border-[var(--border-control)] px-2.5 py-1.5 text-left text-[0.68rem] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)] disabled:opacity-50">{suggestion}</button>)}
+              {suggestions.map((suggestion) => <button key={suggestion} type="button" onClick={() => sendMessage(suggestion)} disabled={busy} className="border border-(--border-control) px-2.5 py-1.5 text-left text-[0.68rem] text-(--text-secondary) transition-colors hover:border-(--accent) hover:text-(--text-primary) disabled:opacity-50">{suggestion}</button>)}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="flex items-end gap-2 border-t border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3">
+          <form onSubmit={handleSubmit} className="flex items-end gap-2 border-t border-(--border-subtle) bg-(--bg-primary) p-3">
             <label className="sr-only" htmlFor="portfolio-chat-input">Your question</label>
             <textarea
               ref={inputRef}
@@ -203,11 +203,11 @@ export function PortfolioChat() {
               maxLength={2000}
               rows={1}
               placeholder="Ask a question…"
-              className="min-h-11 max-h-28 flex-1 resize-y border border-[var(--border-control)] bg-[var(--bg-elevated)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-secondary)] focus:border-[var(--accent)]"
+              className="min-h-11 max-h-28 flex-1 resize-y border border-(--border-control) bg-(--bg-elevated) px-3 py-2 text-sm text-(--text-primary) outline-none placeholder:text-(--text-secondary) focus:border-(--accent)"
             />
-            <button type="submit" disabled={busy || !input.trim()} aria-label="Send message" className="grid size-11 shrink-0 place-items-center bg-[var(--accent-fill)] text-[var(--accent-ink)] transition-opacity disabled:cursor-not-allowed disabled:opacity-40"><Send size={17} /></button>
+            <button type="submit" disabled={busy || !input.trim()} aria-label="Send message" className="grid size-11 shrink-0 place-items-center bg-(--accent-fill) text-(--accent-ink) transition-opacity disabled:cursor-not-allowed disabled:opacity-40"><Send size={17} /></button>
           </form>
-          <p className="bg-[var(--bg-primary)] px-3 pb-2 text-center font-mono-tech text-[0.57rem] tracking-wide text-[var(--text-secondary)]">AI answers are based on the information on this portfolio.</p>
+          <p className="bg-(--bg-primary) px-3 pb-2 text-center font-mono-tech text-[0.57rem] tracking-wide text-(--text-secondary)">AI answers are based on the information on this portfolio.</p>
         </section>
       )}
 
@@ -216,7 +216,7 @@ export function PortfolioChat() {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-label={open ? 'Close portfolio chat' : 'Ask about Dibyanshu'}
-        className="ml-auto flex h-14 items-center gap-2 border border-[var(--text-primary)] bg-[var(--accent-fill)] px-4 font-mono-tech text-xs font-semibold tracking-[0.1em] text-[var(--accent-ink)] shadow-lg transition-transform hover:-translate-y-0.5"
+        className="ml-auto flex h-14 items-center gap-2 border border-(--text-primary) bg-(--accent-fill) px-4 font-mono-tech text-xs font-semibold tracking-widest text-(--accent-ink) shadow-lg transition-transform hover:-translate-y-0.5"
       >
         {open ? <X size={19} /> : <MessageCircle size={19} />}
         <span>{open ? 'CLOSE' : 'ASK ME'}</span>

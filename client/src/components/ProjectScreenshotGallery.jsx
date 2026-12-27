@@ -50,7 +50,7 @@ export function ProjectScreenshotGallery({ title, screenshots }) {
             decoding="async"
           />
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-black/75 via-black/20 to-transparent px-4 pt-12 pb-4 sm:px-6 sm:pb-5">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-linear-to-t from-black/75 via-black/20 to-transparent px-4 pt-12 pb-4 sm:px-6 sm:pb-5">
           <span className="font-mono-tech text-[11px] tracking-[0.12em] text-white/90 uppercase">
             {activeScreenshot.label}
           </span>
@@ -88,8 +88,8 @@ export function ProjectScreenshotGallery({ title, screenshots }) {
               aria-pressed={index === activeIndex}
               className={`project-gallery-thumb overflow-hidden border text-left transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent) ${index === activeIndex ? 'border-(--accent) opacity-100' : 'border-(--border-subtle) opacity-65 hover:opacity-100'}`}
             >
-              <img src={screenshot.src} alt="" className="block aspect-[16/9] h-auto w-full object-cover object-top" loading="lazy" />
-              <span className="font-mono-tech block px-3 py-2 text-[10px] tracking-[0.1em] text-(--text-secondary) uppercase">
+              <img src={screenshot.src} alt="" className="block aspect-video h-auto w-full object-cover object-top" loading="lazy" />
+              <span className="font-mono-tech block px-3 py-2 text-[10px] tracking-widest text-(--text-secondary) uppercase">
                 {screenshot.label}
               </span>
             </button>

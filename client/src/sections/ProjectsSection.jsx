@@ -3,6 +3,24 @@ import { PROJECTS } from '../lib/portfolioData';
 import { Reveal } from '../components/Reveal';
 import { SectionHeader } from '../components/SectionHeader';
 import { ExpenseXMockup, PerplexityMockup, StockRoomMockup } from '../components/ProjectMockups';
+import { ProjectScreenshotGallery } from '../components/ProjectScreenshotGallery';
+
+const PROJECT_SCREENSHOTS = {
+  perplexity: [
+    { src: '/project-screens/ai-email-assistant.png', label: 'Search & email workspace', alt: 'AI email assistant conversation workspace with web search and email modes' },
+  ],
+  expensex: [
+    { src: '/project-screens/expensex-sign-in.png', label: 'Secure sign in', alt: 'ExpenseX sign-in screen with account form and finance-focused welcome panel' },
+    { src: '/project-screens/expensex-dashboard.png', label: 'Expense dashboard', alt: 'ExpenseX dashboard showing budget summary, transaction entry, and spending breakdown' },
+  ],
+  stockroom: [
+    { src: '/project-screens/stockroom-products.png', label: 'Product catalog', alt: 'StockRoom product catalog with inventory table, search, filters, and add-product form' },
+    { src: '/project-screens/stockroom-dashboard.png', label: 'Sales dashboard', alt: 'StockRoom dashboard with monthly revenue, top products, and low-stock overview' },
+  ],
+  devcollab: [
+    { src: '/project-screens/devcollab-dashboard.png', label: 'Team dashboard', alt: 'DevCollab workspace dashboard with task status, project activity, and collaboration navigation' },
+  ],
+};
 
 function ProjectActions({ githubUrl, liveUrl }) {
   return (
@@ -86,6 +104,10 @@ export function ProjectsSection() {
                 <div className="transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.008]">
                   <PerplexityMockup />
                 </div>
+              </div>
+
+              <div className="border-b border-(--border-subtle) p-4 sm:p-8 lg:p-10">
+                <ProjectScreenshotGallery title={primaryProject.title} screenshots={PROJECT_SCREENSHOTS.perplexity} />
               </div>
 
               <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
@@ -198,6 +220,10 @@ export function ProjectsSection() {
                   </div>
                 </div>
 
+                <div className="mt-8 border-t border-(--border-subtle) pt-6">
+                  <ProjectScreenshotGallery title={secondaryProject.title} screenshots={PROJECT_SCREENSHOTS.expensex} />
+                </div>
+
                 <div className="mt-8 grid gap-6 border-t border-(--border-subtle) pt-6 sm:grid-cols-2">
                   <div>
                     <h4 className="font-mono-tech mb-3 text-xs tracking-[0.16em] text-(--accent) uppercase">
@@ -268,6 +294,10 @@ export function ProjectsSection() {
                 </div>
               </div>
 
+              <div className="border-b border-(--border-subtle) p-4 sm:p-8 lg:p-10">
+                <ProjectScreenshotGallery title={tertiaryProject.title} screenshots={PROJECT_SCREENSHOTS.stockroom} />
+              </div>
+
               <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
                 <div className="lg:col-span-6">
                   <h4 className="font-mono-tech mb-4 text-xs tracking-[0.16em] text-(--accent) uppercase">
@@ -334,6 +364,10 @@ export function ProjectsSection() {
                 <p className="mt-4 max-w-3xl text-base leading-relaxed text-(--text-secondary) sm:text-lg" style={{ textWrap: 'pretty' }}>
                   {fourthProject.overview}
                 </p>
+              </div>
+
+              <div className="border-b border-(--border-subtle) p-4 sm:p-8 lg:p-10">
+                <ProjectScreenshotGallery title={fourthProject.title} screenshots={PROJECT_SCREENSHOTS.devcollab} />
               </div>
 
               <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">

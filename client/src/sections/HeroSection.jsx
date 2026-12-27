@@ -7,18 +7,18 @@ export function HeroSection() {
     <section
       id="home"
       tabIndex={-1}
-      className="arch-grid-bg relative border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]"
+      className="arch-grid-bg relative border-b border-(--border-subtle) bg-(--bg-primary)"
     >
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
           {/* Left Editorial Column */}
           <div className="lg:col-span-7">
-            <div className="mb-6 inline-flex items-center gap-2.5 border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3.5 py-2">
+            <div className="mb-6 inline-flex items-center gap-2.5 border border-(--border-subtle) bg-(--bg-secondary) px-3.5 py-2">
               <span
                 aria-hidden="true"
-                className="pulse-dot inline-block h-2 w-2 rounded-full bg-[var(--accent-fill)]"
+                className="pulse-dot inline-block h-2 w-2 rounded-full bg-(--accent-fill)"
               />
-              <span className="font-mono-tech text-[11px] font-medium tracking-[0.16em] text-[var(--accent)] uppercase">
+              <span className="font-mono-tech text-[11px] font-medium tracking-[0.16em] text-(--accent) uppercase">
                 {PROFILE.availabilityLabel}
               </span>
             </div>
@@ -26,19 +26,19 @@ export function HeroSection() {
             <h1
               id="hero-heading"
               tabIndex={-1}
-              className="font-display text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[3.75rem] lg:leading-[1.08]"
+              className="font-display text-4xl font-bold tracking-tight text-(--text-primary) sm:text-5xl lg:text-[3.75rem] lg:leading-[1.08]"
               style={{ textWrap: 'balance' }}
             >
-              Building <span className="text-[var(--accent)]">digital products.</span>
+              Building <span className="text-(--accent)">digital products.</span>
               <br />
               Engineering{' '}
-              <span className="underline decoration-[var(--accent)] decoration-2 underline-offset-8">
+              <span className="underline decoration-(--accent) decoration-2 underline-offset-8">
                 intelligent experiences.
               </span>
             </h1>
 
             <p
-              className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg"
+              className="mt-6 max-w-2xl text-base leading-relaxed text-(--text-secondary) sm:text-lg"
               style={{ textWrap: 'pretty' }}
             >
               {PROFILE.heroDescription}
@@ -52,7 +52,7 @@ export function HeroSection() {
               {PROFILE.heroTags.map((tag) => (
                 <li
                   key={tag}
-                  className="font-mono-tech border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-1.5 text-xs tracking-[0.08em] text-[var(--text-primary)] uppercase transition-colors hover:border-[var(--accent)]"
+                  className="font-mono-tech border border-(--border-subtle) bg-(--bg-secondary) px-3 py-1.5 text-xs tracking-[0.08em] text-(--text-primary) uppercase transition-colors hover:border-(--accent)"
                 >
                   {tag}
                 </li>
@@ -63,7 +63,7 @@ export function HeroSection() {
             <div className="mt-9 flex flex-wrap items-center gap-3 sm:gap-4">
               <a
                 href="#projects"
-                className="architect-btn font-mono-tech inline-flex min-h-12 items-center gap-2.5 border border-[var(--accent)] bg-[var(--accent-fill)] px-6 py-3 text-xs font-medium tracking-[0.14em] text-[var(--accent-ink)] uppercase no-underline hover:opacity-90"
+                className="architect-btn font-mono-tech inline-flex min-h-12 items-center gap-2.5 border border-(--accent) bg-(--accent-fill) px-6 py-3 text-xs font-medium tracking-[0.14em] text-(--accent-ink) uppercase no-underline hover:opacity-90"
               >
                 <span>Explore My Work</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -72,7 +72,7 @@ export function HeroSection() {
               <a
                 href={PROFILE.resumeUrl}
                 download={PROFILE.resumeFilename}
-                className="architect-btn font-mono-tech inline-flex min-h-12 items-center gap-2.5 border border-[var(--border-control)] bg-[var(--bg-secondary)] px-5 py-3 text-xs font-medium tracking-[0.14em] text-[var(--text-primary)] uppercase no-underline hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                className="architect-btn font-mono-tech inline-flex min-h-12 items-center gap-2.5 border border-(--border-control) bg-(--bg-secondary) px-5 py-3 text-xs font-medium tracking-[0.14em] text-(--text-primary) uppercase no-underline hover:border-(--accent) hover:text-(--accent)"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 <span>Download Resume</span>
@@ -80,7 +80,7 @@ export function HeroSection() {
 
               <a
                 href="#contact"
-                className="architect-btn font-mono-tech inline-flex min-h-12 items-center px-3 py-3 text-xs font-medium tracking-[0.14em] text-[var(--text-secondary)] uppercase underline decoration-[var(--border-control)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+                className="architect-btn font-mono-tech inline-flex min-h-12 items-center px-3 py-3 text-xs font-medium tracking-[0.14em] text-(--text-secondary) uppercase underline decoration-(--border-control) underline-offset-4 hover:text-(--accent) hover:decoration-(--accent)"
               >
                 Let&apos;s Connect
               </a>
@@ -90,11 +90,11 @@ export function HeroSection() {
           {/* Right Interactive Portrait Showcase */}
           <div className="lg:col-span-5">
             <PortraitShowcase />
-            <div className="mt-3 flex items-center justify-between border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-2.5">
-              <span className="font-mono-tech text-[11px] tracking-[0.12em] text-[var(--text-secondary)] uppercase">
+            <div className="mt-3 flex items-center justify-between border border-(--border-subtle) bg-(--bg-primary) px-4 py-2.5">
+              <span className="font-mono-tech text-[11px] tracking-[0.12em] text-(--text-secondary) uppercase">
                 IMS UNISON // MCA &apos;27
               </span>
-              <span className="font-mono-tech text-[11px] tracking-[0.12em] text-[var(--text-primary)] uppercase">
+              <span className="font-mono-tech text-[11px] tracking-[0.12em] text-(--text-primary) uppercase">
                 RISHIKESH, INDIA
               </span>
             </div>
@@ -102,15 +102,15 @@ export function HeroSection() {
         </div>
 
         {/* Scroll Indicator */}
-        <div className="mt-14 flex items-center justify-between border-t border-[var(--border-subtle)] pt-6">
+        <div className="mt-14 flex items-center justify-between border-t border-(--border-subtle) pt-6">
           <a
             href="#about"
-            className="font-mono-tech inline-flex min-h-10 items-center gap-2 text-xs tracking-[0.16em] text-[var(--text-secondary)] uppercase no-underline transition-colors hover:text-[var(--accent)]"
+            className="font-mono-tech inline-flex min-h-10 items-center gap-2 text-xs tracking-[0.16em] text-(--text-secondary) uppercase no-underline transition-colors hover:text-(--accent)"
           >
-            <ArrowDown className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+            <ArrowDown className="h-3.5 w-3.5 text-(--accent)" aria-hidden="true" />
             <span>Scroll to explore architecture</span>
           </a>
-          <span className="font-mono-tech hidden text-xs tracking-[0.16em] text-[var(--text-secondary)] uppercase sm:inline">
+          <span className="font-mono-tech hidden text-xs tracking-[0.16em] text-(--text-secondary) uppercase sm:inline">
             00 / INDEX
           </span>
         </div>

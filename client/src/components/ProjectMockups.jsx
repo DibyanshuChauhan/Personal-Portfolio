@@ -48,14 +48,14 @@ export function PerplexityMockup() {
 
   return (
     <div
-      className="architect-border border border-[var(--border-subtle)] bg-[var(--bg-primary)]"
+      className="architect-border border border-(--border-subtle) bg-(--bg-primary)"
       aria-label="Interactive UI preview mockup for AI-Powered Web Search and Email Assistant"
     >
       {/* Mockup header bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-(--border-subtle) bg-(--bg-secondary) px-4 py-3">
         <div className="flex items-center gap-2">
-          <Cpu className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-          <span className="font-mono-tech text-[11px] tracking-[0.14em] text-[var(--text-primary)] uppercase">
+          <Cpu className="h-4 w-4 text-(--accent)" aria-hidden="true" />
+          <span className="font-mono-tech text-[11px] tracking-[0.14em] text-(--text-primary) uppercase">
             INTERFACE PREVIEW // LANGCHAIN AGENT WORKSPACE
           </span>
         </div>
@@ -68,8 +68,8 @@ export function PerplexityMockup() {
               aria-pressed={mode === key}
               className={`font-mono-tech min-h-8 cursor-pointer border px-2.5 py-1 text-[11px] uppercase transition-colors ${
                 mode === key
-                  ? 'border-[var(--accent)] bg-[var(--accent-fill)] text-[var(--accent-ink)]'
-                  : 'border-[var(--border-subtle)] bg-[var(--bg-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  ? 'border-(--accent) bg-(--accent-fill) text-(--accent-ink)'
+                  : 'border-(--border-subtle) bg-(--bg-primary) text-(--text-secondary) hover:text-(--text-primary)'
               }`}
             >
               {item.label}
@@ -81,65 +81,65 @@ export function PerplexityMockup() {
       {/* Simulated application layout */}
       <div className="grid lg:grid-cols-12">
         {/* Sidebar preview */}
-        <div className="hidden border-r border-[var(--border-subtle)] bg-[var(--bg-secondary)]/50 p-4 lg:col-span-4 lg:block">
-          <div className="font-mono-tech mb-3 flex items-center justify-between text-[11px] text-[var(--text-secondary)] uppercase">
+        <div className="hidden border-r border-(--border-subtle) bg-(--bg-secondary)/50 p-4 lg:col-span-4 lg:block">
+          <div className="font-mono-tech mb-3 flex items-center justify-between text-[11px] text-(--text-secondary) uppercase">
             <span>User History</span>
-            <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+            <ShieldCheck className="h-3.5 w-3.5 text-(--accent)" aria-hidden="true" />
           </div>
           <div className="space-y-2">
-            <div className="border border-[var(--accent)]/60 bg-[var(--bg-primary)] p-2.5 text-xs text-[var(--text-primary)]">
+            <div className="border border-(--accent)/60 bg-(--bg-primary) p-2.5 text-xs text-(--text-primary)">
               LangChain Tool Calling Brief
             </div>
-            <div className="border border-[var(--border-subtle)] bg-[var(--bg-primary)]/60 p-2.5 text-xs text-[var(--text-secondary)]">
+            <div className="border border-(--border-subtle) bg-(--bg-primary)/60 p-2.5 text-xs text-(--text-secondary)">
               OAuth 2.0 Refresh Token Flow
             </div>
-            <div className="border border-[var(--border-subtle)] bg-[var(--bg-primary)]/60 p-2.5 text-xs text-[var(--text-secondary)]">
+            <div className="border border-(--border-subtle) bg-(--bg-primary)/60 p-2.5 text-xs text-(--text-secondary)">
               Express 5 Cookie Auth Audit
             </div>
           </div>
-          <div className="font-mono-tech mt-6 border-t border-[var(--border-subtle)] pt-3 text-[11px] text-[var(--text-secondary)]">
+          <div className="font-mono-tech mt-6 border-t border-(--border-subtle) pt-3 text-[11px] text-(--text-secondary)">
             AUTH: HTTP-Only JWT • User-Scoped
           </div>
         </div>
 
         {/* Chat stream preview */}
         <div className="space-y-4 p-4 sm:p-5 lg:col-span-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
-            <span className="font-mono-tech text-[11px] text-[var(--accent)] uppercase">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-(--border-subtle) pb-3">
+            <span className="font-mono-tech text-[11px] text-(--accent) uppercase">
               {active.modelBadge}
             </span>
-            <span className="font-mono-tech text-[11px] text-[var(--text-secondary)]">
+            <span className="font-mono-tech text-[11px] text-(--text-secondary)">
               MOCKUP VIEW
             </span>
           </div>
 
-          <div className="border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-3 text-xs text-[var(--text-primary)]">
-            <span className="font-mono-tech mr-2 text-[var(--text-secondary)]">USER:</span>
+          <div className="border border-(--border-subtle) bg-(--bg-secondary) p-3 text-xs text-(--text-primary)">
+            <span className="font-mono-tech mr-2 text-(--text-secondary)">USER:</span>
             {active.query}
           </div>
 
-          <div className="border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3">
-            <div className="font-mono-tech flex items-center gap-2 text-[11px] text-[var(--accent)]">
+          <div className="border border-(--border-subtle) bg-(--bg-primary) p-3">
+            <div className="font-mono-tech flex items-center gap-2 text-[11px] text-(--accent)">
               <Search className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="break-all">{active.toolCall}</span>
             </div>
-            <p className="mt-2 mb-0 text-xs leading-relaxed text-[var(--text-secondary)]">
+            <p className="mt-2 mb-0 text-xs leading-relaxed text-(--text-secondary)">
               {active.summary}
             </p>
           </div>
 
           {/* Email status card */}
-          <div className="border border-[var(--accent)]/50 bg-[var(--bg-secondary)] p-3.5">
+          <div className="border border-(--accent)/50 bg-(--bg-secondary) p-3.5">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-                <span className="font-mono-tech text-xs font-medium text-[var(--text-primary)]">
+                <Mail className="h-4 w-4 text-(--accent)" aria-hidden="true" />
+                <span className="font-mono-tech text-xs font-medium text-(--text-primary)">
                   {active.emailCard.subject}
                 </span>
               </div>
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-(--accent)" aria-hidden="true" />
             </div>
-            <p className="font-mono-tech mt-1.5 mb-0 text-[11px] text-[var(--text-secondary)]">
+            <p className="font-mono-tech mt-1.5 mb-0 text-[11px] text-(--text-secondary)">
               TO: {active.emailCard.to} • {active.emailCard.status}
             </p>
           </div>
@@ -194,13 +194,13 @@ export function ExpenseXMockup() {
 
   return (
     <div
-      className="architect-border border border-[var(--border-subtle)] bg-[var(--bg-primary)]"
+      className="architect-border border border-(--border-subtle) bg-(--bg-primary)"
       aria-label="Interactive UI preview mockup for ExpenseX personal finance dashboard"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-(--border-subtle) bg-(--bg-secondary) px-4 py-3">
         <div className="flex items-center gap-2">
-          <TrendingUp className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-          <span className="font-mono-tech text-[11px] tracking-[0.14em] text-[var(--text-primary)] uppercase">
+          <TrendingUp className="h-4 w-4 text-(--accent)" aria-hidden="true" />
+          <span className="font-mono-tech text-[11px] tracking-[0.14em] text-(--text-primary) uppercase">
             INTERFACE PREVIEW // ANALYTICS DASHBOARD (SAMPLE DATA)
           </span>
         </div>
@@ -214,8 +214,8 @@ export function ExpenseXMockup() {
               aria-pressed={period === key}
               className={`font-mono-tech min-h-8 cursor-pointer border px-2.5 py-1 text-[11px] uppercase transition-colors ${
                 period === key
-                  ? 'border-[var(--accent)] bg-[var(--accent-fill)] text-[var(--accent-ink)]'
-                  : 'border-[var(--border-subtle)] bg-[var(--bg-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  ? 'border-(--accent) bg-(--accent-fill) text-(--accent-ink)'
+                  : 'border-(--border-subtle) bg-(--bg-primary) text-(--text-secondary) hover:text-(--text-primary)'
               }`}
             >
               {item.label}
@@ -226,14 +226,14 @@ export function ExpenseXMockup() {
 
       <div className="space-y-5 p-4 sm:p-5">
         {/* Budget Utilization Bar (75% & 90% thresholds) */}
-        <div className="border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4">
+        <div className="border border-(--border-subtle) bg-(--bg-secondary) p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono-tech text-xs text-[var(--text-primary)] uppercase">
+            <span className="font-mono-tech text-xs text-(--text-primary) uppercase">
               {active.budgetLabel}
             </span>
             <span
               className={`font-mono-tech text-xs font-medium ${
-                isCritical ? 'text-[var(--danger)]' : 'text-[var(--accent)]'
+                isCritical ? 'text-(--danger)' : 'text-(--accent)'
               }`}
             >
               {active.budgetUtilization}% UTILIZED
@@ -241,7 +241,7 @@ export function ExpenseXMockup() {
           </div>
 
           <div
-            className="mt-3 h-2.5 w-full overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-primary)]"
+            className="mt-3 h-2.5 w-full overflow-hidden border border-(--border-subtle) bg-(--bg-primary)"
             role="progressbar"
             aria-valuenow={active.budgetUtilization}
             aria-valuemin={0}
@@ -250,34 +250,34 @@ export function ExpenseXMockup() {
           >
             <div
               className={`h-full transition-all duration-300 ${
-                isCritical ? 'bg-[var(--danger)]' : 'bg-[var(--accent-fill)]'
+                isCritical ? 'bg-(--danger)' : 'bg-(--accent-fill)'
               }`}
               style={{ width: `${active.budgetUtilization}%` }}
             />
           </div>
 
-          <p className="font-mono-tech mt-2 mb-0 text-[11px] text-[var(--text-secondary)]">
+          <p className="font-mono-tech mt-2 mb-0 text-[11px] text-(--text-secondary)">
             {active.thresholdNote}
           </p>
         </div>
 
         {/* Chart.js style bar preview & top categories */}
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/50 p-4">
-            <div className="font-mono-tech mb-4 flex items-center justify-between text-[11px] text-[var(--text-secondary)] uppercase">
+          <div className="border border-(--border-subtle) bg-(--bg-secondary)/50 p-4">
+            <div className="font-mono-tech mb-4 flex items-center justify-between text-[11px] text-(--text-secondary) uppercase">
               <span>Chart.js Spend vs Budget</span>
               <span>27 Categories</span>
             </div>
-            <div className="flex h-28 items-end gap-3 border-b border-[var(--border-subtle)] pb-2">
+            <div className="flex h-28 items-end gap-3 border-b border-(--border-subtle) pb-2">
               {active.bars.map((bar) => (
                 <div key={bar.label} className="flex flex-1 flex-col items-center gap-1.5">
-                  <div className="flex h-20 w-full items-end bg-[var(--bg-primary)]">
+                  <div className="flex h-20 w-full items-end bg-(--bg-primary)">
                     <div
-                      className="w-full bg-[var(--accent-fill)] transition-all duration-300"
+                      className="w-full bg-(--accent-fill) transition-all duration-300"
                       style={{ height: `${bar.pct}%` }}
                     />
                   </div>
-                  <span className="font-mono-tech text-[10px] text-[var(--text-secondary)]">
+                  <span className="font-mono-tech text-[10px] text-(--text-secondary)">
                     {bar.label}
                   </span>
                 </div>
@@ -285,21 +285,21 @@ export function ExpenseXMockup() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/50 p-4">
+          <div className="flex flex-col justify-between border border-(--border-subtle) bg-(--bg-secondary)/50 p-4">
             <div>
-              <div className="font-mono-tech mb-3 text-[11px] text-[var(--text-secondary)] uppercase">
+              <div className="font-mono-tech mb-3 text-[11px] text-(--text-secondary) uppercase">
                 Category Allocation Share
               </div>
               <div className="space-y-2.5">
                 {active.categories.map((cat) => (
                   <div key={cat.name} className="space-y-1">
                     <div className="flex justify-between text-xs">
-                      <span className="text-[var(--text-primary)]">{cat.name}</span>
-                      <span className="font-mono-tech text-[var(--accent)]">{cat.share}%</span>
+                      <span className="text-(--text-primary)">{cat.name}</span>
+                      <span className="font-mono-tech text-(--accent)">{cat.share}%</span>
                     </div>
-                    <div className="h-1.5 w-full bg-[var(--bg-primary)]">
+                    <div className="h-1.5 w-full bg-(--bg-primary)">
                       <div
-                        className="h-full bg-[var(--accent-fill)]"
+                        className="h-full bg-(--accent-fill)"
                         style={{ width: `${cat.share}%` }}
                       />
                     </div>
@@ -308,9 +308,9 @@ export function ExpenseXMockup() {
               </div>
             </div>
 
-            <div className="font-mono-tech mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 text-[11px] text-[var(--text-secondary)]">
+            <div className="font-mono-tech mt-4 flex items-center justify-between border-t border-(--border-subtle) pt-3 text-[11px] text-(--text-secondary)">
               <span className="inline-flex items-center gap-1.5">
-                <Download className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
+                <Download className="h-3 w-3 text-(--accent)" aria-hidden="true" />
                 CSV Export Ready
               </span>
               <span>Admin RBAC</span>
@@ -345,13 +345,13 @@ export function StockRoomMockup() {
 
   return (
     <div
-      className="architect-border border border-[var(--border-subtle)] bg-[var(--bg-primary)]"
+      className="architect-border border border-(--border-subtle) bg-(--bg-primary)"
       aria-label="Interactive UI preview mockup for StockRoom inventory and order management system"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-(--border-subtle) bg-(--bg-secondary) px-4 py-3">
         <div className="flex items-center gap-2">
-          <Boxes className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-          <span className="font-mono-tech text-[11px] tracking-[0.14em] text-[var(--text-primary)] uppercase">
+          <Boxes className="h-4 w-4 text-(--accent)" aria-hidden="true" />
+          <span className="font-mono-tech text-[11px] tracking-[0.14em] text-(--text-primary) uppercase">
             INTERFACE PREVIEW // STOCKROOM OPERATIONS CONSOLE
           </span>
         </div>
@@ -364,8 +364,8 @@ export function StockRoomMockup() {
               aria-pressed={view === key}
               className={`font-mono-tech min-h-8 cursor-pointer border px-2.5 py-1 text-[11px] uppercase transition-colors ${
                 view === key
-                  ? 'border-[var(--accent)] bg-[var(--accent-fill)] text-[var(--accent-ink)]'
-                  : 'border-[var(--border-subtle)] bg-[var(--bg-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  ? 'border-(--accent) bg-(--accent-fill) text-(--accent-ink)'
+                  : 'border-(--border-subtle) bg-(--bg-primary) text-(--text-secondary) hover:text-(--text-primary)'
               }`}
             >
               {item.label}
@@ -375,9 +375,9 @@ export function StockRoomMockup() {
       </div>
 
       <div className="grid gap-4 p-4 sm:p-5 lg:grid-cols-12">
-        <div className="space-y-2 border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/50 p-3 lg:col-span-4">
-          <div className="font-mono-tech mb-3 flex items-center gap-2 text-[11px] text-[var(--text-secondary)] uppercase">
-            <Database className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+        <div className="space-y-2 border border-(--border-subtle) bg-(--bg-secondary)/50 p-3 lg:col-span-4">
+          <div className="font-mono-tech mb-3 flex items-center gap-2 text-[11px] text-(--text-secondary) uppercase">
+            <Database className="h-3.5 w-3.5 text-(--accent)" aria-hidden="true" />
             PostgreSQL source of truth
           </div>
           {['Products', 'Customers', 'Orders', 'Stock movements'].map((item, index) => (
@@ -385,36 +385,36 @@ export function StockRoomMockup() {
               key={item}
               className={`flex items-center justify-between border p-2.5 text-xs ${
                 index === (view === 'dashboard' ? 0 : 2)
-                  ? 'border-[var(--accent)]/60 bg-[var(--bg-primary)] text-[var(--text-primary)]'
-                  : 'border-[var(--border-subtle)] bg-[var(--bg-primary)]/60 text-[var(--text-secondary)]'
+                  ? 'border-(--accent)/60 bg-(--bg-primary) text-(--text-primary)'
+                  : 'border-(--border-subtle) bg-(--bg-primary)/60 text-(--text-secondary)'
               }`}
             >
               <span>{item}</span>
-              <span className="font-mono-tech text-[10px] text-[var(--accent)]">API</span>
+              <span className="font-mono-tech text-[10px] text-(--accent)">API</span>
             </div>
           ))}
         </div>
 
         <div className="space-y-4 lg:col-span-8">
-          <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
-            <span className="font-mono-tech text-[11px] text-[var(--accent)] uppercase">{active.title}</span>
-            <span className="font-mono-tech text-[11px] text-[var(--text-secondary)]">LIVE DEMO DATA</span>
+          <div className="flex items-center justify-between border-b border-(--border-subtle) pb-3">
+            <span className="font-mono-tech text-[11px] text-(--accent) uppercase">{active.title}</span>
+            <span className="font-mono-tech text-[11px] text-(--text-secondary)">LIVE DEMO DATA</span>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {[active.statOne, active.statTwo].map(([label, value]) => (
-              <div key={label} className="border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4">
-                <div className="font-mono-tech text-[11px] text-[var(--text-secondary)] uppercase">{label}</div>
-                <div className="font-display mt-2 text-2xl font-bold text-[var(--text-primary)]">{value}</div>
+              <div key={label} className="border border-(--border-subtle) bg-(--bg-secondary) p-4">
+                <div className="font-mono-tech text-[11px] text-(--text-secondary) uppercase">{label}</div>
+                <div className="font-display mt-2 text-2xl font-bold text-(--text-primary)">{value}</div>
               </div>
             ))}
           </div>
-          <div className="flex items-start gap-3 border border-[var(--accent)]/50 bg-[var(--bg-secondary)] p-3.5">
+          <div className="flex items-start gap-3 border border-(--accent)/50 bg-(--bg-secondary) p-3.5">
             {view === 'dashboard' ? (
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-(--accent)" aria-hidden="true" />
             ) : (
-              <ShoppingCart className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+              <ShoppingCart className="mt-0.5 h-4 w-4 shrink-0 text-(--accent)" aria-hidden="true" />
             )}
-            <p className="font-mono-tech m-0 text-[11px] leading-relaxed text-[var(--text-secondary)]">{active.note}</p>
+            <p className="font-mono-tech m-0 text-[11px] leading-relaxed text-(--text-secondary)">{active.note}</p>
           </div>
         </div>
       </div>

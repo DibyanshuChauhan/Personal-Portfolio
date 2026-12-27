@@ -246,6 +246,45 @@ export const PROJECTS = [
       'Parameterized SQL',
     ],
   },
+  {
+    id: 'devcollab',
+    number: 'PROJECT 04',
+    title: 'DevCollab',
+    subtitle: 'Team Project Collaboration Platform',
+    category: 'Developer Collaboration / Full-Stack Application',
+    githubUrl: 'https://github.com/DibyanshuChauhan/DevCollab',
+    overview:
+      'DevCollab gives software teams one project-based workspace to plan work, coordinate in real time, review changes, and keep engineering knowledge together. It combines project membership and roles with Kanban tasks, discussions, code reviews, reusable snippets, notifications, and activity history.',
+    challenges: [
+      'Enforcing platform and project-scoped roles on the server while supporting secure access tokens and rotating, revocable refresh sessions.',
+      'Keeping project work in sync through authenticated Socket.IO rooms without relying on real-time events for initial screen state.',
+      'Structuring a React client and TypeScript/Express API with validated requests, MongoDB-backed workflows, and security and rate-limit middleware.',
+    ],
+    features: [
+      'Project workspaces with member invitations and role-based access control',
+      'Kanban task tracking with discussions and project activity history',
+      'Peer code-review requests and reusable shared code snippets',
+      'Real-time project updates and notifications with Socket.IO',
+      'JWT access tokens with rotating, server-tracked refresh sessions',
+      'Zod request validation, rate limiting, and security middleware',
+      'Responsive React client and TypeScript API server',
+      'Vitest-based client and server test suites',
+    ],
+    techStack: [
+      'React 18',
+      'TypeScript',
+      'Vite 6',
+      'Tailwind CSS',
+      'Node.js',
+      'Express 4',
+      'MongoDB',
+      'Mongoose',
+      'Socket.IO',
+      'JWT',
+      'Zod',
+      'Vitest',
+    ],
+  },
 ];
 
 export const EDUCATION = [

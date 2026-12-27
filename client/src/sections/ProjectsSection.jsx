@@ -32,7 +32,7 @@ function ProjectActions({ githubUrl, liveUrl }) {
 }
 
 export function ProjectsSection() {
-  const [primaryProject, secondaryProject, tertiaryProject] = PROJECTS;
+  const [primaryProject, secondaryProject, tertiaryProject, fourthProject] = PROJECTS;
 
   return (
     <section
@@ -299,6 +299,74 @@ export function ProjectsSection() {
                   </span>
                   <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
                     {tertiaryProject.techStack.map((tech) => (
+                      <li key={tech} className="font-mono-tech border border-(--border-subtle) bg-(--bg-primary) px-3 py-1 text-xs text-(--text-primary) transition-colors hover:border-(--accent) hover:text-(--accent)">
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </Reveal>
+
+          {/* PROJECT 04 — Team collaboration platform */}
+          <Reveal delay={0.18}>
+            <article className="architect-border group border border-(--border-subtle) bg-(--bg-secondary) transition-colors duration-300 hover:border-(--border-control)">
+              <div className="border-b border-(--border-subtle) p-6 sm:p-8 lg:p-10">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <span className="font-mono-tech bg-(--accent-fill) px-2.5 py-1 text-xs font-medium tracking-[0.14em] text-(--accent-ink) uppercase">
+                      {fourthProject.number}
+                    </span>
+                    <span className="font-mono-tech text-xs tracking-[0.14em] text-(--text-secondary) uppercase">
+                      {fourthProject.category}
+                    </span>
+                  </div>
+                  <ProjectActions githubUrl={fourthProject.githubUrl} liveUrl={fourthProject.liveUrl} />
+                </div>
+
+                <h3 className="font-display mt-6 text-2xl font-bold tracking-tight text-(--text-primary) sm:text-4xl">
+                  {fourthProject.title}
+                </h3>
+                <p className="font-mono-tech mt-1 text-xs text-(--text-secondary) uppercase">
+                  {fourthProject.subtitle}
+                </p>
+                <p className="mt-4 max-w-3xl text-base leading-relaxed text-(--text-secondary) sm:text-lg" style={{ textWrap: 'pretty' }}>
+                  {fourthProject.overview}
+                </p>
+              </div>
+
+              <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
+                <div className="lg:col-span-6">
+                  <h4 className="font-mono-tech mb-4 text-xs tracking-[0.16em] text-(--accent) uppercase">
+                    Core Features
+                  </h4>
+                  <ul className="m-0 grid list-none gap-2.5 p-0 sm:grid-cols-2">
+                    {fourthProject.features.map((feature) => (
+                      <li key={feature} className="relative pl-4 text-sm leading-relaxed text-(--text-primary) before:absolute before:left-0 before:top-2 before:h-1.5 before:w-1.5 before:bg-(--accent-fill)">
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="lg:col-span-6">
+                  <h4 className="font-mono-tech mb-4 text-xs tracking-[0.16em] text-(--accent) uppercase">
+                    Engineering Decisions
+                  </h4>
+                  <ul className="m-0 list-none space-y-3 p-0">
+                    {fourthProject.challenges.map((challenge) => (
+                      <li key={challenge} className="border-l-2 border-(--border-subtle) pl-4 text-sm leading-relaxed text-(--text-secondary)">
+                        {challenge}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="border-t border-(--border-subtle) pt-6 lg:col-span-12">
+                  <span className="font-mono-tech mb-3 block text-[11px] tracking-[0.14em] text-(--text-secondary) uppercase">
+                    Technology Stack
+                  </span>
+                  <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                    {fourthProject.techStack.map((tech) => (
                       <li key={tech} className="font-mono-tech border border-(--border-subtle) bg-(--bg-primary) px-3 py-1 text-xs text-(--text-primary) transition-colors hover:border-(--accent) hover:text-(--accent)">
                         {tech}
                       </li>

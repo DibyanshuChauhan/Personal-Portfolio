@@ -22,6 +22,7 @@ export const env = {
   isProduction: process.env.NODE_ENV === 'production',
   port: Number.parseInt(process.env.PORT || '5000', 10),
   mongodbUri: process.env.MONGODB_URI || '',
+  cohereApiKey: (process.env.COHERE_API_KEY || '').trim(),
   allowedOrigins: parseOrigins(process.env.ALLOWED_ORIGINS),
   smtp: {
     host: process.env.SMTP_HOST || '',

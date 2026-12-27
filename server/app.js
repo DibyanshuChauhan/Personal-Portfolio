@@ -9,6 +9,7 @@ import { apiRateLimiter } from './middleware/rateLimiter.js';
 import { errorHandler, notFoundApiHandler } from './middleware/errorHandler.js';
 import healthRoutes from './routes/healthRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
+import chatRoutes from './routes/chatRoutes.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -59,6 +60,7 @@ export function createApp() {
   app.use('/api', apiRateLimiter);
   app.use('/api/health', healthRoutes);
   app.use('/api/contact', contactRoutes);
+  app.use('/api/chat', chatRoutes);
 
   // Serve resume PDF directly if requested from backend
   const publicResumePath = path.resolve(__dirname, 'public/Dibyanshu_Chauhan_Resume.pdf');

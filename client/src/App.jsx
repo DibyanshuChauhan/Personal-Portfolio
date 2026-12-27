@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { scrollToSection } from './lib/scroll';
 import HomePage from './pages/HomePage';
+import { PortfolioChat } from './components/PortfolioChat';
 
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
@@ -44,6 +45,7 @@ export function App() {
           </Suspense>
         </div>
         <Footer />
+        <PortfolioChat />
       </div>
     </BrowserRouter>
   );

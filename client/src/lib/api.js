@@ -4,7 +4,9 @@ const baseURL = import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.repl
 
 const apiClient = axios.create({
   baseURL,
-  timeout: 20000,
+  // The API's upstream AI request may take up to 25 seconds. Leave enough
+  // time for the server to return a useful timeout/provider error response.
+  timeout: 35000,
   headers: {
     Accept: 'application/json',
   },

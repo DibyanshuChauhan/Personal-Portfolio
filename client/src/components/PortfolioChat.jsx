@@ -9,6 +9,20 @@ const welcomeMessage = {
 
 const suggestions = ['What projects has he built?', 'What is his tech stack?', 'Is he open to opportunities?'];
 
+function getChatErrorMessage(requestError) {
+  const status = requestError.response?.status;
+  const code = requestError.code;
+  if (requestError.response?.data?.message) return requestError.response.data.message;
+  if (code === 'ERR_NETWORK' || code === 'ECONNREFUSED') {
+    return 'The portfolio API is offline. Start the app from the project root with “npm run dev”, then retry your question.';
+  }
+  if (code === 'ECONNABORTED' || code === 'ETIMEDOUT') {
+    return 'The assistant took too long to respond. Your question is saved here—please retry.';
+  }
+  if (status === 429) return 'The assistant is busy right now. Please wait a moment and retry.';
+  return 'I could not reach the assistant. Your question is saved here—please retry.';
+}
+
 function renderInlineFormatting(text, keyPrefix = 'inline') {
   const tokens = /(\*\*([\s\S]+?)\*\*|__([\s\S]+?)__|<u>([\s\S]+?)<\/u>)/gi;
   const parts = [];
@@ -76,6 +90,7 @@ export function PortfolioChat() {
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [retryMessages, setRetryMessages] = useState(null);
   const scrollRef = useRef(null);
   const inputRef = useRef(null);
 
@@ -93,12 +108,15 @@ export function PortfolioChat() {
     setMessages((current) => [...current, { role: 'user', content }]);
     setInput('');
     setError('');
+    setRetryMessages(null);
     setBusy(true);
     try {
       const result = await askPortfolioChat(nextMessages);
       setMessages((current) => [...current, { role: 'assistant', content: result.answer }]);
+      setRetryMessages(null);
     } catch (requestError) {
-      setError(requestError.response?.data?.message || 'I could not reach the assistant. Please try again.');
+      setError(getChatErrorMessage(requestError));
+      setRetryMessages(nextMessages);
     } finally {
       setBusy(false);
     }
@@ -107,6 +125,21 @@ export function PortfolioChat() {
   function handleSubmit(event) {
     event.preventDefault();
     sendMessage();
+  }
+
+  async function retryLastQuestion() {
+    if (!retryMessages || busy) return;
+    setError('');
+    setBusy(true);
+    try {
+      const result = await askPortfolioChat(retryMessages);
+      setMessages((current) => [...current, { role: 'assistant', content: result.answer }]);
+      setRetryMessages(null);
+    } catch (requestError) {
+      setError(getChatErrorMessage(requestError));
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -136,7 +169,21 @@ export function PortfolioChat() {
               </div>
             ))}
             {busy && <p className="w-fit border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-2 text-sm text-[var(--text-secondary)]">Thinking…</p>}
-            {error && <p role="alert" className="border border-[var(--danger)] bg-[var(--danger-bg)] px-3 py-2 text-xs text-[var(--danger)]">{error}</p>}
+            {error && (
+              <div role="alert" className="border border-[var(--danger)] bg-[var(--danger-bg)] px-3 py-2 text-xs text-[var(--danger)]">
+                <p className="m-0">{error}</p>
+                {retryMessages && (
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={retryLastQuestion}
+                    className="mt-2 border border-[var(--danger)] px-2.5 py-1.5 font-mono-tech text-[0.65rem] tracking-wide uppercase transition hover:bg-[var(--danger)] hover:text-white disabled:opacity-50"
+                  >
+                    Retry question
+                  </button>
+                )}
+              </div>
+            )}
           </div>
 
           {messages.length === 1 && (

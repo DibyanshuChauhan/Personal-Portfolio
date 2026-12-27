@@ -11,7 +11,7 @@ import { ContactSection } from '../sections/ContactSection';
 export default function HomePage() {
   useEffect(() => {
     document.title =
-      'Dibyanshu Chauhan | Full-Stack JavaScript Developer — MERN & AI Integration';
+      'Dibyanshu Chauhan | Full-Stack JavaScript Developer & AI Engineer';
   }, []);
 
   return (

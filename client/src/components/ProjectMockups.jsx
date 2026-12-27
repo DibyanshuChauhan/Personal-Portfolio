@@ -7,6 +7,10 @@ import {
   TrendingUp,
   Download,
   Cpu,
+  Boxes,
+  ShoppingCart,
+  Database,
+  AlertTriangle,
 } from 'lucide-react';
 
 const PERPLEXITY_MODES = {
@@ -311,6 +315,106 @@ export function ExpenseXMockup() {
               </span>
               <span>Admin RBAC</span>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const STOCKROOM_VIEWS = {
+  dashboard: {
+    label: 'Dashboard',
+    title: 'Operations overview',
+    statOne: ['Monthly revenue', '₹1,24,800'],
+    statTwo: ['Low-stock products', '08'],
+    note: 'Revenue and product insights from paid orders',
+  },
+  orders: {
+    label: 'Orders',
+    title: 'Order lifecycle',
+    statOne: ['Pending orders', '12'],
+    statTwo: ['Stock movements', '146'],
+    note: 'Create, pay, or cancel orders with inventory-aware workflows',
+  },
+};
+
+export function StockRoomMockup() {
+  const [view, setView] = useState('dashboard');
+  const active = STOCKROOM_VIEWS[view];
+
+  return (
+    <div
+      className="architect-border border border-[var(--border-subtle)] bg-[var(--bg-primary)]"
+      aria-label="Interactive UI preview mockup for StockRoom inventory and order management system"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3">
+        <div className="flex items-center gap-2">
+          <Boxes className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+          <span className="font-mono-tech text-[11px] tracking-[0.14em] text-[var(--text-primary)] uppercase">
+            INTERFACE PREVIEW // STOCKROOM OPERATIONS CONSOLE
+          </span>
+        </div>
+        <div className="flex items-center gap-1.5" role="group" aria-label="StockRoom preview view">
+          {Object.entries(STOCKROOM_VIEWS).map(([key, item]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setView(key)}
+              aria-pressed={view === key}
+              className={`font-mono-tech min-h-8 cursor-pointer border px-2.5 py-1 text-[11px] uppercase transition-colors ${
+                view === key
+                  ? 'border-[var(--accent)] bg-[var(--accent-fill)] text-[var(--accent-ink)]'
+                  : 'border-[var(--border-subtle)] bg-[var(--bg-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="grid gap-4 p-4 sm:p-5 lg:grid-cols-12">
+        <div className="space-y-2 border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/50 p-3 lg:col-span-4">
+          <div className="font-mono-tech mb-3 flex items-center gap-2 text-[11px] text-[var(--text-secondary)] uppercase">
+            <Database className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+            PostgreSQL source of truth
+          </div>
+          {['Products', 'Customers', 'Orders', 'Stock movements'].map((item, index) => (
+            <div
+              key={item}
+              className={`flex items-center justify-between border p-2.5 text-xs ${
+                index === (view === 'dashboard' ? 0 : 2)
+                  ? 'border-[var(--accent)]/60 bg-[var(--bg-primary)] text-[var(--text-primary)]'
+                  : 'border-[var(--border-subtle)] bg-[var(--bg-primary)]/60 text-[var(--text-secondary)]'
+              }`}
+            >
+              <span>{item}</span>
+              <span className="font-mono-tech text-[10px] text-[var(--accent)]">API</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="space-y-4 lg:col-span-8">
+          <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
+            <span className="font-mono-tech text-[11px] text-[var(--accent)] uppercase">{active.title}</span>
+            <span className="font-mono-tech text-[11px] text-[var(--text-secondary)]">LIVE DEMO DATA</span>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {[active.statOne, active.statTwo].map(([label, value]) => (
+              <div key={label} className="border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4">
+                <div className="font-mono-tech text-[11px] text-[var(--text-secondary)] uppercase">{label}</div>
+                <div className="font-display mt-2 text-2xl font-bold text-[var(--text-primary)]">{value}</div>
+              </div>
+            ))}
+          </div>
+          <div className="flex items-start gap-3 border border-[var(--accent)]/50 bg-[var(--bg-secondary)] p-3.5">
+            {view === 'dashboard' ? (
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+            ) : (
+              <ShoppingCart className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+            )}
+            <p className="font-mono-tech m-0 text-[11px] leading-relaxed text-[var(--text-secondary)]">{active.note}</p>
           </div>
         </div>
       </div>

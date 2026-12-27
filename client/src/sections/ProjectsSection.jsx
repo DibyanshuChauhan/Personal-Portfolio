@@ -2,7 +2,7 @@ import { ArrowUpRight, Code2 } from 'lucide-react';
 import { PROJECTS } from '../lib/portfolioData';
 import { Reveal } from '../components/Reveal';
 import { SectionHeader } from '../components/SectionHeader';
-import { ExpenseXMockup, PerplexityMockup } from '../components/ProjectMockups';
+import { ExpenseXMockup, PerplexityMockup, StockRoomMockup } from '../components/ProjectMockups';
 
 function ProjectActions({ githubUrl, liveUrl }) {
   return (
@@ -32,7 +32,7 @@ function ProjectActions({ githubUrl, liveUrl }) {
 }
 
 export function ProjectsSection() {
-  const [primaryProject, secondaryProject] = PROJECTS;
+  const [primaryProject, secondaryProject, tertiaryProject] = PROJECTS;
 
   return (
     <section
@@ -230,6 +230,80 @@ export function ProjectsSection() {
                       ))}
                     </ul>
                   </div>
+                </div>
+              </div>
+            </article>
+          </Reveal>
+
+          {/* PROJECT 03 — Inventory and order management system */}
+          <Reveal delay={0.12}>
+            <article className="architect-border group border border-[var(--border-subtle)] bg-[var(--bg-secondary)] transition-colors duration-300 hover:border-[var(--border-control)]">
+              <div className="border-b border-[var(--border-subtle)] p-6 sm:p-8 lg:p-10">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <span className="font-mono-tech bg-[var(--accent-fill)] px-2.5 py-1 text-xs font-medium tracking-[0.14em] text-[var(--accent-ink)] uppercase">
+                      {tertiaryProject.number}
+                    </span>
+                    <span className="font-mono-tech text-xs tracking-[0.14em] text-[var(--text-secondary)] uppercase">
+                      {tertiaryProject.category}
+                    </span>
+                  </div>
+                  <ProjectActions githubUrl={tertiaryProject.githubUrl} liveUrl={tertiaryProject.liveUrl} />
+                </div>
+
+                <h3 className="font-display mt-6 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+                  {tertiaryProject.title}
+                </h3>
+                <p className="font-mono-tech mt-1 text-xs text-[var(--text-secondary)] uppercase">
+                  {tertiaryProject.subtitle}
+                </p>
+                <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg" style={{ textWrap: 'pretty' }}>
+                  {tertiaryProject.overview}
+                </p>
+              </div>
+
+              <div className="overflow-hidden border-b border-[var(--border-subtle)] p-4 sm:p-8 lg:p-10">
+                <div className="transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.008]">
+                  <StockRoomMockup />
+                </div>
+              </div>
+
+              <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
+                <div className="lg:col-span-6">
+                  <h4 className="font-mono-tech mb-4 text-xs tracking-[0.16em] text-[var(--accent)] uppercase">
+                    Product Capabilities
+                  </h4>
+                  <ul className="m-0 grid list-none gap-2.5 p-0 sm:grid-cols-2">
+                    {tertiaryProject.features.map((feature) => (
+                      <li key={feature} className="relative pl-4 text-sm leading-relaxed text-[var(--text-primary)] before:absolute before:left-0 before:top-2 before:h-1.5 before:w-1.5 before:bg-[var(--accent-fill)]">
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="lg:col-span-6">
+                  <h4 className="font-mono-tech mb-4 text-xs tracking-[0.16em] text-[var(--accent)] uppercase">
+                    Engineering Decisions
+                  </h4>
+                  <ul className="m-0 list-none space-y-3 p-0">
+                    {tertiaryProject.challenges.map((challenge) => (
+                      <li key={challenge} className="border-l-2 border-[var(--border-subtle)] pl-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+                        {challenge}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="border-t border-[var(--border-subtle)] pt-6 lg:col-span-12">
+                  <span className="font-mono-tech mb-3 block text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase">
+                    Technology Stack
+                  </span>
+                  <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                    {tertiaryProject.techStack.map((tech) => (
+                      <li key={tech} className="font-mono-tech border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-1 text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]">
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             </article>

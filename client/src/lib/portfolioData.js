@@ -197,6 +197,39 @@ export const PROJECTS = [
       'Render',
     ],
   },
+  {
+    id: 'stockroom-inventory',
+    number: 'PROJECT 03',
+    title: 'StockRoom',
+    subtitle: 'Inventory & Order Management System',
+    category: 'Business Operations / Full-Stack Application',
+    githubUrl: 'https://github.com/DibyanshuChauhan/StockRoom',
+    overview:
+      'A practical inventory and order management application for tracking products, managing stock, creating customer orders, and reviewing sales through a clean React interface backed by an Express API and PostgreSQL.',
+    challenges: [
+      'Keeping product availability accurate as orders are created, paid, cancelled, and restored through transactional database operations.',
+      'Designing an auditable stock-movement history that explains every inventory change instead of relying on a single mutable quantity.',
+      'Separating the React client, Express route/controller/service layers, Zod validation, and parameterized PostgreSQL queries into a maintainable full-stack architecture.',
+    ],
+    features: [
+      'Product search, filtering, sorting, pagination, creation, and editing',
+      'Customer order workflow with pending, paid, and cancelled states',
+      'Inventory deduction on order creation and restoration on cancellation',
+      'Stock movement history for auditable inventory changes',
+      'Dashboard with monthly revenue, top products, and low-stock alerts',
+      'Zod request validation and parameterized SQL queries',
+    ],
+    techStack: [
+      'React 18',
+      'React Router 6',
+      'Vite 6',
+      'Node.js 20+',
+      'Express 4',
+      'PostgreSQL 14+',
+      'Zod',
+      'Parameterized SQL',
+    ],
+  },
 ];
 
 export const EDUCATION = [

@@ -279,6 +279,15 @@ export const BEYOND_CODE = [
   },
 ];
 
+export const EXPERIENCE = [
+  {
+    organization: 'AKC Technosolz (OPC) Pvt Ltd',
+    role: 'Full Stack Intern',
+    period: 'Current',
+    websiteUrl: 'https://akctechnosolz.com/',
+  },
+];
+
 export const PHILOSOPHY = [
   {
     code: 'P-01',

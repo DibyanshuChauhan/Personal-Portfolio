@@ -1,4 +1,4 @@
-import { BEYOND_CODE } from '../lib/portfolioData';
+import { BEYOND_CODE, EXPERIENCE } from '../lib/portfolioData';
 import { Reveal } from '../components/Reveal';
 import { SectionHeader } from '../components/SectionHeader';
 
@@ -12,10 +12,36 @@ export function ExperienceSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           id="experience-heading"
-          label="05 / BEYOND CODE"
-          heading="Hackathons, leadership, and community."
-          subtitle="Team problem-solving and campus leadership experiences outside regular coursework."
+          label="05 / EXPERIENCE"
+          heading="Work, leadership, and community."
+          subtitle="Professional experience alongside team problem-solving and campus leadership."
         />
+
+        <div className="mb-10 grid gap-6">
+          {EXPERIENCE.map((item) => (
+            <Reveal key={item.organization}>
+              <article className="architect-border border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-6 transition-colors hover:border-[var(--accent)] sm:p-8">
+                <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+                  <div>
+                    <p className="font-mono-tech text-xs tracking-[0.16em] text-[var(--accent)]">PROFESSIONAL EXPERIENCE</p>
+                    <h3 className="font-display mt-3 text-2xl font-bold text-[var(--text-primary)]">{item.role}</h3>
+                    <a
+                      href={item.websiteUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-2 inline-flex text-base text-[var(--text-secondary)] underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors hover:text-[var(--accent)]"
+                    >
+                      {item.organization}
+                    </a>
+                  </div>
+                  <span className="w-fit border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-1.5 font-mono-tech text-xs text-[var(--text-secondary)]">{item.period}</span>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+
+        <p className="mb-5 font-mono-tech text-xs tracking-[0.16em] text-[var(--text-muted)]">LEADERSHIP & COMMUNITY</p>
 
         <div className="grid gap-6 lg:grid-cols-3">
           {BEYOND_CODE.map((item, idx) => (

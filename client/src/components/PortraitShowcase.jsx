@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, CircleDot, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import * as THREE from 'three';
 import { gsap } from 'gsap';
 
@@ -162,10 +162,8 @@ export function PortraitShowcase() {
           <canvas ref={canvasRef} className="portrait-webgl" aria-label="Interactive 3D portrait showcase" />
           <div className="portrait-glow" aria-hidden="true" />
         </div>
-        <div className="portrait-status"><span className="inline-flex items-center gap-2"><CircleDot className="h-3.5 w-3.5 text-(--accent)" aria-hidden="true" />3D IDENTITY FIELD</span><span>WEBGL // 02</span></div>
         <div className="portrait-caption"><div><span className="font-mono-tech block text-[10px] tracking-[0.16em] text-(--accent) uppercase">FULL-STACK // AI ENGINEERING</span><span className="font-display mt-1 block text-xl font-bold text-[var(--text-primary)]">Dibyanshu Chauhan</span><span className="font-mono-tech mt-1 block text-[10px] tracking-[0.14em] text-(--text-secondary) uppercase">Rishikesh // India</span></div><Sparkles className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" /></div>
       </div>
-      <div className="portrait-float-tag portrait-float-tag-top"><span className="font-mono-tech text-[10px] tracking-[0.14em] text-(--text-secondary) uppercase">A portfolio with dimension</span><ArrowUpRight className="h-3.5 w-3.5 text-(--accent)" aria-hidden="true" /></div>
     </div>
   );
 }

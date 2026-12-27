@@ -144,11 +144,11 @@ export const PROJECTS = [
     category: 'AI Application / Full-Stack MERN',
     githubUrl: 'https://github.com/DibyanshuChauhan/Perplexity',
     overview:
-      'An AI-powered conversational application that uses an intelligent LangChain agent to decide when to search the web, generate contextual responses, and send research summaries through email.',
+      'Research often means switching between search, note-taking, and email. This assistant brings those steps into one conversation: it can answer directly, search the web when needed, and send a concise research briefing by email.',
     challenges: [
-      'Coordinating deterministic tool invocation between live Tavily web search and Gmail OAuth 2.0 dispatch inside a single conversational turn.',
-      'Handling provider rate limits gracefully by failing over automatically from Mistral AI (open-mistral-7b) to Google Gemini (gemini-2.5-flash-lite) with clear user feedback.',
-      'Converting LLM Markdown output into responsive styled HTML emails while isolating per-user chat history with HTTP-only JWT cookies and one-hour email verification links.',
+      'Letting an agent choose between a normal response, a web search, and an email action while keeping the tools connected to the same chat flow.',
+      'Keeping responses available when the primary model is rate-limited by adding a Google Gemini fallback after Mistral AI.',
+      'Connecting the full experience to account verification, HTTP-only JWT sessions, user-scoped chat history, and readable HTML email briefings.',
     ],
     features: [
       'LangChain agent with dynamic tool calling',
@@ -183,11 +183,11 @@ export const PROJECTS = [
     githubUrl: 'https://github.com/DibyanshuChauhan/ExpenseX',
     liveUrl: 'https://expensex-jrcw.onrender.com/',
     overview:
-      'ExpenseX is a full-stack personal finance and budget tracking application that helps users monitor expenses, manage budgets, analyze spending patterns, and understand their financial activity.',
+      'ExpenseX turns day-to-day expense entries into a clearer budget picture. Users can set spending limits, review category-level activity, and compare weekly or monthly spending with their plan.',
     challenges: [
-      'Computing real-time remaining balances, per-category spend percentages across 27 categories, and dynamic threshold alerts at 75% and 90% utilization.',
-      'Upgrading legacy password hashes transparently at login while enforcing express-validator rules and JWT protection across user and admin routes.',
-      'Packaging the React 19 frontend build and Express 5 REST API together into a single cohesive Render deployment with persistent dark and light themes.',
+      'Turning expense records into remaining-budget figures, category percentages across 27 categories, and alerts at 75% and 90% utilization.',
+      'Combining validated requests and JWT-protected user/admin routes with a login flow that upgrades legacy password hashes.',
+      'Bringing the React interface and Express API together in one deployment, with chart-based summaries, CSV export, and theme persistence.',
     ],
     features: [
       'Expense tracking across 27 structured spending categories',
@@ -221,11 +221,11 @@ export const PROJECTS = [
     category: 'Business Operations / Full-Stack Application',
     githubUrl: 'https://github.com/DibyanshuChauhan/StockRoom',
     overview:
-      'A practical inventory and order management application for tracking products, managing stock, creating customer orders, and reviewing sales through a clean React interface backed by an Express API and PostgreSQL.',
+      'StockRoom connects product inventory to the order lifecycle. Creating and cancelling orders affects available stock, while a movement history and sales dashboard help explain what changed and how the business is performing.',
     challenges: [
-      'Keeping product availability accurate as orders are created, paid, cancelled, and restored through transactional database operations.',
-      'Designing an auditable stock-movement history that explains every inventory change instead of relying on a single mutable quantity.',
-      'Separating the React client, Express route/controller/service layers, Zod validation, and parameterized PostgreSQL queries into a maintainable full-stack architecture.',
+      'Representing pending, paid, and cancelled orders while keeping stock deductions and cancellation restores consistent.',
+      'Recording stock movements so inventory changes have an audit trail instead of being represented only by a changing quantity.',
+      'Structuring the React client and Express API around route/controller/service layers, with Zod validation and parameterized PostgreSQL queries.',
     ],
     features: [
       'Product search, filtering, sorting, pagination, creation, and editing',
@@ -298,9 +298,13 @@ export const BEYOND_CODE = [
 export const EXPERIENCE = [
   {
     organization: 'AKC Technosolz (OPC) Pvt Ltd',
-    role: 'Full Stack Intern',
-    period: 'Current',
+    role: 'Full-Stack Developer Intern',
+    period: 'December 2026 – Present',
     websiteUrl: 'https://akctechnosolz.com/',
+    points: [
+      'Working with the MERN stack as part of my full-stack development internship.',
+      'Currently expanding my database skills with PostgreSQL, a relational database, and building projects to apply what I learn.',
+    ],
   },
 ];
 

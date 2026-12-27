@@ -33,6 +33,18 @@ export function ExperienceSection() {
                     >
                       {item.organization}
                     </a>
+                    {item.points?.length ? (
+                      <ul className="m-0 mt-4 list-none space-y-2 p-0">
+                        {item.points.map((point) => (
+                          <li
+                            key={point}
+                            className="relative max-w-3xl pl-4 text-sm leading-relaxed text-(--text-secondary) before:absolute before:left-0 before:top-2 before:h-1.5 before:w-1.5 before:bg-(--accent-fill)"
+                          >
+                            {point}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
                   </div>
                   <span className="w-fit border border-(--border-subtle) bg-(--bg-primary) px-3 py-1.5 font-mono-tech text-xs text-(--text-secondary)">{item.period}</span>
                 </div>

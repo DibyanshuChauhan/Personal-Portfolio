@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowRight, Download } from 'lucide-react';
 import { PROFILE } from '../lib/portfolioData';
-import { HeroTerminal } from '../components/HeroTerminal';
+import { PortraitShowcase } from '../components/PortraitShowcase';
 
 export function HeroSection() {
   return (
@@ -87,9 +87,9 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right Interactive Developer Workspace */}
+          {/* Right Interactive Portrait Showcase */}
           <div className="lg:col-span-5">
-            <HeroTerminal />
+            <PortraitShowcase />
             <div className="mt-3 flex items-center justify-between border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-2.5">
               <span className="font-mono-tech text-[11px] tracking-[0.12em] text-[var(--text-secondary)] uppercase">
                 IMS UNISON // MCA &apos;27

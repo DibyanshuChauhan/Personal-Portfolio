@@ -38,11 +38,23 @@ export function createApp() {
     })
   );
 
-  app.use(
+  app.use((req, res, next) =>
     cors({
       origin(origin, callback) {
-        // Allow non-browser clients (curl, server health checks) and same-origin requests
+        // Allow non-browser clients (curl, server health checks).
         if (!origin) return callback(null, true);
+
+        // A single Render service serves both the UI and API. Browsers still send an
+        // Origin header for same-origin API requests, so recognize the service's own
+        // host without requiring its generated Render URL in ALLOWED_ORIGINS.
+        try {
+          if (new URL(origin).host === req.get('host')) {
+            return callback(null, true);
+          }
+        } catch {
+          // Invalid Origin values fall through to the explicit allow-list check.
+        }
+
         if (env.allowedOrigins.includes(origin)) {
           return callback(null, true);
         }
@@ -51,7 +63,7 @@ export function createApp() {
       methods: ['GET', 'POST', 'OPTIONS'],
       allowedHeaders: ['Content-Type', 'Accept'],
       maxAge: 600,
-    })
+    })(req, res, next)
   );
 
   app.use(express.json({ limit: '32kb' }));
@@ -94,6 +106,7 @@ export function createApp() {
     // SPA fallback for React Router (including custom 404 page)
     app.use((req, res, next) => {
       if (req.method !== 'GET') return next();
+      if (!req.accepts('html')) return next();
       return res.sendFile(path.join(publicDirPath, 'index.html'));
     });
   }
